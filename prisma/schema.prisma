@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id                 Int      @id @default(autoincrement())
+  githubId           Int      @unique
+  username           String   @unique
+  name               String?
+  bio                String?
+  publicRepos        Int
+  followers          Int
+  following          Int
+  publicGists        Int
+  totalStars         Int
+  totalForks         Int
+  mostStarredRepo    String?
+  mostUsedLanguage   String?
+  profileUrl         String
+  avatarUrl          String
+  accountCreatedAt   DateTime
+  analyzedAt         DateTime @default(now())
+}
